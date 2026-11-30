@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: spendwise
+    runtime: python
+    plan: free            # free = data resets on restart; use "starter" + disk below to keep data
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      # With the disk below, also add:
+      # - key: EXPENSE_DB
+      #   value: /var/data/expenses.db
+    # Uncomment with plan: starter to keep your data:
+    # disk:
+    #   name: data
+    #   mountPath: /var/data
+    #   sizeGB: 1
